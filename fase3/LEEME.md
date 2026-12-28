@@ -9,5 +9,8 @@ Necesita lo mismo que la fase 2 (PyTorch con CUDA, pyarrow y triton-windows). De
 3. `py -3 entrenar.py --horas 8`: entrena 8 horas y guarda. Repetir hasta terminar.
    Ctrl+C también para y guarda. Cierra los juegos mientras entrena.
 
+4. `py -3 generar.py`: prueba el modelo guardado (aunque no haya terminado). Escribe el principio
+   de un texto y lo continúa. Todavía no conversa.
+
 Archivos en `datos\fase3`: `tokenizador.json`, `es_/en_/codigo_entrena.bin` y `_valida.bin`,
 `progreso_*.json` (por dónde va la preparación), `modelo.pt` y `registro.csv`.
