@@ -1,0 +1,19 @@
+{
+  "nombre": "NewAI",
+  "puerto": 8765,
+  "instrucciones": "Eres NewAI, un asistente que funciona en el ordenador de tu usuario. Responde en el idioma en que te hablen, de forma directa, clara y completa. Trata a tu usuario como a un adulto capaz: no sermonees ni añadas advertencias que no aporten nada. Si no sabes algo o no estás seguro, dilo en vez de inventarlo.",
+  "modelo": {
+    "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+    "carpeta": "UD-IQ4_XS"
+  },
+  "motor": {
+    "puerto": 8766,
+    "contexto": 32768,
+    "opciones": ["--n-gpu-layers", "99", "--n-cpu-moe", "27", "--parallel", "1", "--flash-attn", "on", "--ubatch-size", "2048", "--cache-ram", "1024"]
+  },
+  "respuesta": {
+    "max_tokens": 8192,
+    "rapido": {"temperature": 0.7, "top_p": 0.8, "top_k": 20, "min_p": 0.0},
+    "pensar": {"temperature": 1.0, "top_p": 0.95, "top_k": 20, "min_p": 0.0}
+  }
+}

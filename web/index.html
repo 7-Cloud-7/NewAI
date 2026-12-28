@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NewAI</title>
+<link rel="stylesheet" href="/estilo.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<aside id="lateral">
+  <div class="marca" id="nombre">NewAI</div>
+  <button id="nueva">Nueva conversación</button>
+  <nav id="lista" aria-label="Conversaciones"></nav>
+</aside>
+<main>
+  <header>
+    <button id="menu" aria-label="Mostrar conversaciones">☰</button>
+    <span id="estado" role="status">Conectando…</span>
+  </header>
+  <section id="mensajes" aria-live="polite"></section>
+  <form id="formulario">
+    <textarea id="texto" rows="1" placeholder="Escribe lo que quieras" aria-label="Mensaje" autofocus></textarea>
+    <div class="acciones">
+      <label><input type="checkbox" id="pensar"> Pensar antes de responder</label>
+      <button id="enviar" type="submit">Enviar</button>
+    </div>
+  </form>
+</main>
+</body>
+</html>

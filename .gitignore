@@ -1,0 +1,13 @@
+# Lo que generan los programas o se descarga: no va en el repositorio
+/datos/
+/motor/
+/modelos/
+__pycache__/
+*.pt
+*.bin
+*.db
+*.sqlite
+*.log
+*.zip
+*.parcial
+*.tmp
