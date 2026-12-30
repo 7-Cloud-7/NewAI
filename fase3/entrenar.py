@@ -43,12 +43,20 @@ def main():
     ap.add_argument("--cada", type=int, default=50, help="cada cuántos pasos evaluar y guardar")
     ap.add_argument("--horas", type=float, default=0, help="parar tras estas horas (0 = hasta el final)")
     ap.add_argument("--sin-compilar", action="store_true")
+    # Tamaño del modelo. Por defecto, el de la fase 3 (124 M). La fase 6 usa
+    # --dim 1024 --capas 24 --cabezas 16 --carpeta fase6 (unos 340 M).
+    ap.add_argument("--dim", type=int, default=768)
+    ap.add_argument("--capas", type=int, default=14)
+    ap.add_argument("--cabezas", type=int, default=12)
+    ap.add_argument("--carpeta", default="fase3", help="dónde guardar modelo.pt y registro.csv (en datos/)")
     a = ap.parse_args()
 
     assert torch.cuda.is_available(), "La fase 3 necesita la gráfica"
     torch.backends.cuda.matmul.allow_tf32 = True
     tok = Tokenizador.cargar(DATOS / "tokenizador.json")
-    c = Config(vocabulario=tok.tamano)
+    c = Config(vocabulario=tok.tamano, dim=a.dim, capas=a.capas, cabezas=a.cabezas)
+    salida = DATOS.parent / a.carpeta  # los textos se leen siempre de datos/fase3
+    salida.mkdir(parents=True, exist_ok=True)
 
     mezcla = {k: float(v) for k, v in (p.split("=") for p in a.mezcla.split(","))}
     entrena = {k: np.memmap(DATOS / f"{k}_entrena.bin", dtype=np.uint16, mode="r") for k in mezcla}
@@ -75,7 +83,7 @@ def main():
     tokens_paso = a.lote * a.acumular * c.contexto
     pasos = int(a.tokens // tokens_paso)
     paso0 = 0
-    punto = DATOS / "modelo.pt"
+    punto = salida / "modelo.pt"
     if punto.exists():
         guardado = torch.load(punto, map_location="cuda")
         modelo.load_state_dict(guardado["modelo"])
@@ -125,7 +133,7 @@ def main():
                     "paso": paso, "config": asdict(c)}, temporal)
         os.replace(temporal, punto)  # si se corta a mitad, el modelo anterior sigue intacto
 
-    registro = DATOS / "registro.csv"
+    registro = salida / "registro.csv"
     nuevo = not registro.exists()
     limite = time.time() + a.horas * 3600 if a.horas else float("inf")
     with open(registro, "a", newline="", encoding="utf-8") as f:
