@@ -49,6 +49,11 @@ def main():
     ap.add_argument("--capas", type=int, default=14)
     ap.add_argument("--cabezas", type=int, default=12)
     ap.add_argument("--carpeta", default="fase3", help="dónde guardar modelo.pt y registro.csv (en datos/)")
+    # coseno: el ritmo baja poco a poco desde el principio (fase 3).
+    # wsd: sube, se mantiene alto y solo baja en el último 20 %. Permite cambiar
+    # --tokens a mitad (alargar o acortar) mientras no haya empezado la bajada.
+    ap.add_argument("--calendario", choices=("coseno", "wsd"), default="coseno")
+    ap.add_argument("--bajada", type=float, default=0.2, help="parte final en la que baja el ritmo (wsd)")
     a = ap.parse_args()
 
     assert torch.cuda.is_available(), "La fase 3 necesita la gráfica"
@@ -102,6 +107,11 @@ def main():
     def ritmo(paso):
         if paso < calentar:
             return a.ritmo * (paso + 1) / calentar
+        if a.calendario == "wsd":
+            inicio_bajada = pasos * (1 - a.bajada)
+            if paso < inicio_bajada:
+                return a.ritmo
+            return a.ritmo * (1 - 0.9 * min(1.0, (paso - inicio_bajada) / max(1, pasos - inicio_bajada)))
         avance = min(1.0, (paso - calentar) / max(1, pasos - calentar))
         return a.ritmo * (0.1 + 0.9 * 0.5 * (1 + math.cos(math.pi * avance)))
 
