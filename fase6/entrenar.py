@@ -16,7 +16,8 @@ FASE3 = Path(__file__).resolve().parent.parent / "fase3"
 AJUSTES = [
     "--dim", "1024", "--capas", "24", "--cabezas", "16",  # 337 M parámetros
     "--carpeta", "fase6",
-    "--lote", "4", "--acumular", "128",  # 4 filas caben en 12 GB; 4 x 128 x 1024 = 524.288 tokens por paso
+    # Lote 2: con 4 el entrenamiento real llega a 11,9 GB y se desborda a la RAM (muy lento).
+    "--lote", "2", "--acumular", "256",  # 2 x 256 x 1024 = 524.288 tokens por paso
     "--ritmo", "3e-4",                   # más bajo que en la fase 3: los modelos grandes lo necesitan
     "--calendario", "wsd",               # ritmo constante y bajada solo al final
     "--tokens", "3.4e9",
