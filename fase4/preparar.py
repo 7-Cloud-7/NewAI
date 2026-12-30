@@ -39,9 +39,14 @@ API = "https://huggingface.co/api/datasets"
 # Cada fuente: repos (o un autor, para buscar sus repos) y qué rutas de archivo valen.
 FUENTES = {
     "en": {"repos": ["HuggingFaceTB/smol-smoltalk"], "incluir": r"(^|/)train", "tokens": 80e6},
-    "es": {"autor": "VillanovaAI", "incluir": r"(^|[/_.\-])(es|spa|spanish|es_ES)([/_.\-]|$)", "tokens": 200e6},
+    # De Multi-SFT solo los conjuntos de texto: el resto son preguntas sobre imágenes
+    # (sin la imagen no tienen sentido), exámenes o texto web suelto.
+    "es": {"autor": "VillanovaAI", "incluir": r"(^|[/_.\-])(es|spa|spanish|es_ES)([/_.\-]|$)", "tokens": 200e6,
+           "nombres": r"dialogues|smoltalk_summarize|smol_rewrite|persona-hub|persona-if|mentores|^multi-math$|"
+                      r"flan|niv2|(^|-)p3$|sciriff|rag-multilingual|tablegpt"},
 }
-FUERA = re.compile(r"safety|advbench|red.?team|refus|harm|jailbreak|toxic", re.I)
+FUERA = re.compile(r"safety|advbench|red.?team|refus|harm|jailbreak|toxic|"
+                   r"(^|[/_.\-])(test|validation|val|eval)([/_.\-]|$)", re.I)
 NEGATIVAS = re.compile(
     r"(no puedo (ayudarte|ayudar|proporcionar|cumplir|realizar|generar|crear|asistir)|"
     r"lo siento, (pero )?no (puedo|es posible)|como (modelo|asistente|ia) de (lenguaje|inteligencia artificial)|"
@@ -60,7 +65,8 @@ def repos(fuente):
     if "repos" in f:
         return f["repos"]
     lista, _ = pedir(f"{API}?author={f['autor']}&limit=500")
-    return sorted(d["id"] for d in lista if not FUERA.search(d["id"]))
+    nombres = re.compile(f.get("nombres", ""), re.I)
+    return sorted(d["id"] for d in lista if not FUERA.search(d["id"]) and nombres.search(d["id"].split("/")[1]))
 
 
 def archivos(repo):
