@@ -1,4 +1,4 @@
-"""python -m newai           arranca el chat
+"""python -m newai           arranca el chat (con el motor de config.json: "qwen" o "propio")
 python -m newai instalar   descarga el motor y el modelo
 python -m newai medir      mide la velocidad en este ordenador"""
 import sys
@@ -9,6 +9,7 @@ from . import config
 from .historial import Historial
 from .instalar import instalar
 from .motor import ErrorMotor, Motor
+from .motor_propio import MotorPropio
 from .servidor import crear_servidor
 
 
@@ -41,7 +42,7 @@ def main():
         return instalar(ajustes)
     if accion not in ("chat", "medir"):
         raise SystemExit(__doc__)
-    motor = Motor(ajustes)
+    motor = MotorPropio(ajustes) if ajustes.get("motor_tipo") == "propio" else Motor(ajustes)
     try:
         motor.arrancar()
         if accion == "medir":

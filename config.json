@@ -1,6 +1,7 @@
 {
   "nombre": "NewAI",
   "puerto": 8765,
+  "motor_tipo": "qwen",
   "instrucciones": "Eres NewAI, un asistente que funciona en el ordenador de tu usuario. Responde en el idioma en que te hablen, de forma directa, clara y completa. Trata a tu usuario como a un adulto capaz: no sermonees ni añadas advertencias que no aporten nada. Si no sabes algo o no estás seguro, dilo en vez de inventarlo.",
   "modelo": {
     "repo": "unsloth/Qwen4-35B-A3B-GGUF",
@@ -15,5 +16,6 @@
     "max_tokens": 8192,
     "rapido": {"temperature": 0.7, "top_p": 0.8, "top_k": 20, "min_p": 0.0},
     "pensar": {"temperature": 1.0, "top_p": 0.95, "top_k": 20, "min_p": 0.0}
-  }
+  },
+  "propio": {"modelo": "datos/fase4/modelo.pt", "max_tokens": 400, "temperatura": 0.7, "top_k": 40, "castigo": 1.2}
 }
