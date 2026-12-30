@@ -5,7 +5,7 @@ resultado en datos/fase4/modelo.pt. Lee las filas que prepara preparar.py:
 cada fila son 1.025 tokens con varias conversaciones seguidas, y su máscara
 (1 = respuesta del asistente, la única parte en la que se mide el error).
 
-    py -3 entrenar.py                 # 2 vueltas, unas 2-3 horas
+    py -3 entrenar.py                 # 1,5 vueltas, unas 3 horas
     py -3 entrenar.py --horas 1       # para y guarda; al relanzarlo sigue
 """
 import argparse
@@ -48,7 +48,7 @@ def error(modelo, ids, mascara):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--vueltas", type=float, default=2)
+    ap.add_argument("--vueltas", type=float, default=1.5)
     ap.add_argument("--lote", type=int, default=8)
     ap.add_argument("--acumular", type=int, default=8, help="64 filas = unos 65.000 tokens por paso")
     ap.add_argument("--ritmo", type=float, default=6e-5, help="10 veces menos que en la fase 3")

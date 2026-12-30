@@ -6,7 +6,8 @@
 Fuentes (todas con licencias libres):
   - en: HuggingFaceTB/smol-smoltalk, 460.000 conversaciones en inglés pensadas
         para modelos pequeños (con ellas se hizo SmolLM2-135M-Instruct). Apache 2.0.
-  - es: los conjuntos en español de VillanovaAI (Multi-SFT), sin los de seguridad.
+  - es: Iker/OpenHermes-2.5-Spanish, 1 millón de conversaciones de OpenHermes 2.5
+        traducidas al español. Apache 2.0.
 
 Filtros:
   - Fuera los conjuntos de seguridad y cualquier respuesta que sea una negativa
@@ -39,11 +40,9 @@ API = "https://huggingface.co/api/datasets"
 # Cada fuente: repos (o un autor, para buscar sus repos) y qué rutas de archivo valen.
 FUENTES = {
     "en": {"repos": ["HuggingFaceTB/smol-smoltalk"], "incluir": r"(^|/)train", "tokens": 80e6},
-    # De Multi-SFT solo los conjuntos de texto: el resto son preguntas sobre imágenes
-    # (sin la imagen no tienen sentido), exámenes o texto web suelto.
-    "es": {"autor": "VillanovaAI", "incluir": r"(^|[/_.\-])(es|spa|spanish|es_ES)([/_.\-]|$)", "tokens": 200e6,
-           "nombres": r"dialogues|smoltalk_summarize|smol_rewrite|persona-hub|persona-if|mentores|^multi-math$|"
-                      r"flan|niv2|(^|-)p3$|sciriff|rag-multilingual|tablegpt"},
+    # OpenHermes 2.5 traducido al español (1 millón de conversaciones, Apache 2.0, descarga libre).
+    # Multi-SFT (VillanovaAI) se descartó: pide cuenta de Hugging Face para descargar.
+    "es": {"repos": ["Iker/OpenHermes-2.5-Spanish"], "incluir": r"(^|/)train", "tokens": 100e6},
 }
 FUERA = re.compile(r"safety|advbench|red.?team|refus|harm|jailbreak|toxic|"
                    r"(^|[/_.\-])(test|validation|val|eval)([/_.\-]|$)", re.I)
@@ -86,8 +85,7 @@ def elegidos(fuente):
         for a in archivos(repo):
             if FUERA.search(a["path"]):
                 continue
-            # En smol-smoltalk basta con 'train'; en Multi-SFT, el idioma puede ir en el repo o en la ruta.
-            if patron.search(a["path"]) or (fuente == "es" and patron.search(repo.split("/")[1])):
+            if patron.search(a["path"]):
                 yield repo, a
 
 
